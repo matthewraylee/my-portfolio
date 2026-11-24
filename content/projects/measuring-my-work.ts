@@ -13,6 +13,7 @@ export const measuringMyWork: Project = {
     "With no performance metrics yet, I analyzed about 2,900 of my own cases in Python.",
   // TODO(Matthew): copy coming (summary, role, result, problem, approach, result, image alt)
   summary: "",
+  spineLabel: "measuring my work · 2026",
   spec: {
     role: "",
     tools: ["Python", "Jupyter"],
@@ -21,6 +22,6 @@ export const measuringMyWork: Project = {
   problem: [],
   approach: [],
   result: [],
-  image: { src: null, alt: "" },
+  media: [{ kind: "image", src: null, alt: "Placeholder for measuring my own work", caption: "" }],
   tags: ["operations", "data"],
 };

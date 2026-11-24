@@ -16,6 +16,7 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://matthewraylee.com"),
   title: "Mr. Lee · Matthew Ray Lee",
   description:
     "Matthew Ray Lee helps businesses modernize how they run: supply chains, data, and the systems behind them.",

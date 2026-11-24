@@ -22,7 +22,6 @@ export function ProjectCard({ project, number }: ProjectCardProps) {
     <li className="relative flex gap-4 border-b border-line py-[18px] first:pt-0 lg:flex-col lg:gap-0 lg:overflow-hidden lg:rounded-md lg:border lg:bg-surface lg:py-0 lg:first:pt-0">
       <ProjectImage
         project={project}
-        variant="card"
         sizes="(min-width: 1024px) 390px, 84px"
         captionClassName="hidden lg:block"
         className="size-[84px] shrink-0 rounded-md border border-line lg:aspect-[4/3] lg:size-auto lg:w-full lg:rounded-none lg:border-0 lg:border-b"

@@ -1,5 +1,7 @@
 import type { Project } from "./types";
 
+const appStore = "https://apps.apple.com/us/app/fitnxt/id6757842581";
+
 export const fitnxtChatbot: Project = {
   slug: "fitnxt-chatbot",
   published: true,
@@ -7,11 +9,13 @@ export const fitnxtChatbot: Project = {
   title: "FitNxt AI chatbot",
   org: "Apogee Health & Performance",
   year: "2025",
-  // Changed from the handoff's "built to stay cheap to run" (Matthew, Nov 20).
+  // Kept over the handoff's "built to stay cheap to run" (Matthew, Nov 20;
+  // the Nov 24 handoff still has the old line).
   cardLine:
     "An AI personal trainer inside a fitness app, built to run cost-efficiently.",
   summary:
     "I built the AI chatbot in FitNxt, a fitness app: an AI personal trainer that gives advice and builds workout plans from what the team's certified trainers know.",
+  spineLabel: "fitnxt · apogee · 2025",
   spec: {
     role: "AI Solutions Engineer (volunteer)", // TODO(Matthew): confirm
     tools: ["Gemini", "React Native", "Azure SQL"],
@@ -41,24 +45,27 @@ export const fitnxtChatbot: Project = {
   result: [
     "More than 20 beta testers used it in 2025, and the tier limits and leaner design cut cloud and AI costs by 30%. FitNxt is now live on the App Store.",
   ],
-  links: [
+  links: [{ label: "FitNxt on the App Store", href: appStore }],
+  actions: [{ label: "see it on the app store", href: appStore }],
+  media: [
     {
-      label: "FitNxt on the App Store",
-      href: "https://apps.apple.com/us/app/fitnxt/id6757842581",
+      kind: "image",
+      // Two frames from Matthew's screen recording of the "Fit AI" chat
+      // (design-reference/fitnxt/chat_bot_screen.mp4). Apogee approved
+      // showing the chat screen.
+      src: "/images/work/fitnxt-chatbot/chat.png",
+      alt: "The FitNxt app's AI chat screen",
+      caption: "The chatbot inside FitNxt.",
     },
   ],
-  // Two frames (1:22 and 2:25) from Matthew's screen recording of the app's
-  // "Fit AI" chat (public/Projects/FitNxt/chat_bot_screen.mp4), composed on a
-  // 1600×1200 canvas. Apogee approved showing the chat screen (Nov 20).
-  image: {
-    src: "/images/work/fitnxt-chatbot.png",
-    alt: "Two screens from the FitNxt app's AI chat: the assistant explaining progressive overload and asking about goals, then the 3-day muscle-building plan it created",
-  },
-  // Cards (homepage and /work) show the FitNxt logo, built from
-  // public/Projects/FitNxt/fitnxt_logo.png on a 1600×1200 canvas.
-  cardImage: {
-    src: "/images/work/fitnxt-chatbot-card.png",
-    alt: "The FitNxt logo",
+  // Cards (homepage and /work) keep the FitNxt logo Matthew chose (Nov 20).
+  cardImage: { src: "/images/work/fitnxt-chatbot/card.png", alt: "The FitNxt logo" },
+  highlights: {
+    title: "at a glance",
+    items: [
+      { label: "beta testers", value: "20+", note: "in 2025" },
+      { label: "cloud and AI costs", value: "−30%", note: "from limits by plan and a leaner design" },
+    ],
   },
   tags: ["ai"],
 };

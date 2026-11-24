@@ -9,25 +9,22 @@ type ProjectImageProps = {
   sizes: string;
   /** Show the bracketed alt text on the placeholder. */
   showCaption?: boolean;
-  /** "card" uses `cardImage` when the project has one. */
-  variant?: "page" | "card";
   captionClassName?: string;
   priority?: boolean;
   className?: string;
 };
 
-/** A project's 4:3 image, or the hazy placeholder (with its alt text in brackets) until it exists. */
+/** A project's card thumbnail: `cardImage` if set, else media[0] (a video's poster), else the placeholder. */
 export function ProjectImage({
   project,
   sizes,
   showCaption = true,
   captionClassName,
   priority,
-  variant = "page",
   className,
 }: ProjectImageProps) {
-  const { src, alt } =
-    variant === "card" && project.cardImage ? project.cardImage : project.image;
+  const first = project.media[0];
+  const { src, alt } = project.cardImage ?? { src: first?.src ?? null, alt: first?.alt ?? project.title };
 
   if (!src) {
     return (

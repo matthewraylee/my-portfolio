@@ -41,6 +41,21 @@
   /* Soft haze behind the hero cutout */
   --hero-haze: rgba(24, 95, 165, 0.46);
 
+  /* Jewel case (work section handoff, Nov 24) */
+  --key-bg: linear-gradient(180deg, #27313b 0%, #161d24 100%);
+  --key-border: #5e6a76;
+  --key-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 0 rgba(0, 0, 0, 0.6),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+  --dot-glow: 0 0 10px #85b7eb, 0 0 2px #85b7eb;
+  --segment-glow: 0 0 8px rgba(133, 183, 235, 0.55);
+  --ph-tile: #171e25;
+  --frost-bg: rgba(17, 23, 29, 0.62);
+  --frost-border: rgba(230, 235, 240, 0.14);
+  --case-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 30px 60px rgba(0, 0, 0, 0.35);
+  --spine-bg: linear-gradient(90deg, #1b232b 0%, #242e38 45%, #161d24 100%);
+  --strip-bg: linear-gradient(180deg, #19212a 0%, #141a20 100%);
+  --sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 38%);
+
   color-scheme: dark;
 }
 
@@ -74,6 +89,21 @@
   --scrim: rgba(220, 226, 231, 0.9);
 
   --hero-haze: rgba(12, 68, 124, 0.16);
+
+  --key-bg: linear-gradient(180deg, #ffffff 0%, #e3e8ec 100%);
+  --key-border: #6b7784;
+  --key-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 0 rgba(24, 33, 42, 0.18),
+    0 8px 20px rgba(24, 33, 42, 0.12);
+  --dot-glow: 0 0 6px rgba(24, 95, 165, 0.55);
+  --segment-glow: 0 0 6px rgba(24, 95, 165, 0.45);
+  --ph-tile: #c9d1d9;
+  --frost-bg: rgba(233, 237, 240, 0.7);
+  --frost-border: rgba(24, 33, 42, 0.12);
+  /* Not given for day in the handoff: derived from the day tokens. */
+  --case-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 30px 60px rgba(24, 33, 42, 0.16);
+  --spine-bg: linear-gradient(90deg, #d3dae0 0%, #e9edf0 45%, #cbd3da 100%);
+  --strip-bg: linear-gradient(180deg, #eef1f3 0%, #e9edf0 100%);
+  --sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 38%);
 
   color-scheme: light;
 }
@@ -331,6 +361,93 @@
   background-image:
     radial-gradient(ellipse 70% 60% at 28% 30%, var(--ph-a), transparent 70%),
     radial-gradient(ellipse 60% 55% at 78% 72%, var(--ph-b), transparent 70%);
+}
+
+/* ------------------------------------------------------------------
+   Jewel case pieces
+   ------------------------------------------------------------------ */
+
+/* Physical round key (previous / next) */
+@utility key {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: var(--key-bg);
+  border: 1px solid var(--key-border);
+  box-shadow: var(--key-shadow);
+  color: var(--text);
+}
+
+/* Small square outline button in the control strip (full size) */
+@utility strip-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: border-color 150ms;
+
+  &:hover {
+    border-color: var(--text);
+  }
+}
+
+@utility frosted {
+  background: var(--frost-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--frost-border);
+}
+
+@utility glow-dot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: var(--dot-glow);
+}
+
+/* Counter and story numbers: narrow Archivo, tabular figures */
+@utility numerals {
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Horizontal scroll-snap track for the slides */
+@utility slide-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  & > * {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+/* Lightbox <dialog> */
+.lightbox::backdrop {
+  background: rgba(8, 10, 12, 0.88);
 }
 
 /* Fixed, full-page grain overlay */

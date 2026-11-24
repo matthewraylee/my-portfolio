@@ -1,5 +1,7 @@
 import type { Project } from "./types";
 
+const repo = "https://github.com/matthewraylee/garbage_classification";
+
 // No accuracy figure (no "92%") until Matthew confirms its source.
 export const garbedge: Project = {
   slug: "garbedge",
@@ -12,6 +14,7 @@ export const garbedge: Project = {
     "Machine learning that spots what doesn't belong in recycling. Won the UW MSIS Case Competition.",
   summary:
     "With four MSIS classmates, I built GarbEdge, a model that watches through a camera and sorts waste into compost, recycling, and garbage in real time. It won the UW MSIS Case Competition and was a finalist in the UW Environmental Innovation Challenge.",
+  spineLabel: "garbedge · uw foster msis · 2025",
   spec: {
     role: "Full-stack engineer, team of five",
     tools: ["Python", "YOLOv8", "Gradio"],
@@ -42,7 +45,7 @@ export const garbedge: Project = {
     "In March 2025, GarbEdge was named one of 23 finalists, out of 43 teams, in the Environmental Innovation Challenge at UW's Buerk Center for Entrepreneurship. The same month it won the MSIS Case Competition out of 13 teams, judged by industry leaders including people from Microsoft, Amazon, Meta, and Costco.",
   ],
   links: [
-    { label: "GitHub repo", href: "https://github.com/matthewraylee/garbage_classification" },
+    { label: "GitHub repo", href: repo },
     { label: "Demo video", href: "https://www.youtube.com/watch?v=FBYZHzBy5O4" },
     { label: "Foster School article", href: "https://foster.uw.edu/news/msis-demo-day-ai/" },
     {
@@ -50,14 +53,27 @@ export const garbedge: Project = {
       href: "https://uwbuerkcenter.medium.com/2025-environmental-innovation-challenge-finalists-1fa20b8429f2",
     },
   ],
-  // Temporary (Nov 20): the GarbEdge logo, built from the old site's
-  // public/Projects/GarbEdge/overview.png on a 1600×1200 canvas. To be
-  // replaced by a frame from the demo video or a photo with Matthew in it;
-  // then the alt goes back to describing that image, e.g. "GarbEdge's webcam
-  // demo labeling an item as compost, recycling, or garbage".
-  image: {
-    src: "/images/work/garbedge.png",
-    alt: "The GarbEdge logo: a recycling symbol above the name GarbEdge",
+  actions: [
+    { label: "watch the demo", href: "#slide-1", playSlide: 1 },
+    { label: "view the repo", href: repo },
+  ],
+  media: [
+    {
+      kind: "video",
+      youtubeId: "FBYZHzBy5O4",
+      // Temporary poster: the GarbEdge logo (Nov 20). Replace with a frame
+      // from the demo video.
+      src: "/images/work/garbedge/demo-poster.jpg",
+      alt: "GarbEdge's webcam demo labeling an item as compost, recycling, or garbage",
+      caption: "The demo: the webcam app sorting items live.",
+    },
+  ],
+  highlights: {
+    title: "recognition",
+    items: [
+      { label: "msis case competition", value: "Winner", note: "13 teams" },
+      { label: "environmental innovation challenge", value: "Finalist", note: "23 of 43 teams" },
+    ],
   },
   tags: ["ai"],
 };
