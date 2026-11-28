@@ -20,7 +20,10 @@ export const site = {
     linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/matthewraylee/" },
     github: { label: "GitHub", href: "https://github.com/matthewraylee" },
   },
-  resumeHref: "/resume.pdf",
+  // Website resume on Google Drive (MatthewLee_Resume.pdf, anyone with the
+  // link can view). Opens in a new tab.
+  resumeHref:
+    "https://drive.google.com/file/d/1LAmUhfYo9oH25tuF5dOFs9jXXuh-lT0H/view?usp=sharing",
 
   // Header and mobile menu. `workWithMe` is hidden when its flag is off.
   nav: [

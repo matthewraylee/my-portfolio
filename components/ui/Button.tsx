@@ -46,7 +46,12 @@ export function ButtonLink({
       {content}
     </Link>
   ) : (
-    <a href={href} className={classes}>
+    <a
+      href={href}
+      className={classes}
+      // External sites open in a new tab.
+      {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       {content}
     </a>
   );
