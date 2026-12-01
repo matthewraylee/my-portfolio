@@ -149,9 +149,27 @@ export const site = {
   outsideWork: {
     label: "outside work",
     line: "Here's me outside of work.",
-    caption:
-      "[A candid photo of you off the clock: on the course, or at your shelf]",
-    alt: "Matthew off the clock",
+    // Interim grid (Dec 1) until the full /outside-work page is ready.
+    // Web copies with all metadata (incl. location) stripped. `position`
+    // sets the crop focus for object-fit: cover.
+    photos: [
+      {
+        src: "/images/outside-work/glacier.jpg",
+        alt: "Matthew in a black puffer jacket on a ship's deck, with a glacier and snowy mountains behind him",
+        position: "50% 45%",
+      },
+      {
+        src: "/images/outside-work/golf.jpg",
+        alt: "Matthew lining up a shot on a seaside golf course, with the water and an island behind him",
+        position: "35% 75%",
+      },
+      {
+        src: "/images/outside-work/camera.jpg",
+        alt: "Matthew taking a mirror photo with his camera in a warm-lit room",
+        position: "55% 45%",
+      },
+    ],
+    // Hidden until /outside-work exists (features.outsideWorkPage).
     cta: { label: "take a look", href: "/outside-work" },
   },
 
